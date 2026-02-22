@@ -39,5 +39,6 @@ trusted_key_servers:
   - server_name: "matrix.org"
 
 enable_registration: false
+report_stats: false
 
 suppress_key_server_warning: true

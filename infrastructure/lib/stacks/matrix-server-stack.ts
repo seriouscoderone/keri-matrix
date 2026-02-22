@@ -386,6 +386,7 @@ trusted_key_servers:
   - server_name: "matrix.org"
 
 enable_registration: false
+report_stats: false
 
 suppress_key_server_warning: true
 SYNAPSEEOF
@@ -512,23 +513,17 @@ server {
 NGINXFULLEOF
 
 # -------------------------------------------------------------------
-# 12. Generate Synapse signing key
+# 12. Fix synapse-data volume ownership and start all services
 # -------------------------------------------------------------------
-echo "=== Generating Synapse signing key ==="
-docker run --rm \\
-  -v "\${MATRIX_DIR}/synapse-signing-key:/data" \\
-  ${DOCKER.SYNAPSE_IMAGE} generate
-
-# Copy signing key to synapse data volume
-# First start synapse briefly to create the volume, then copy
+echo "=== Preparing synapse data volume ==="
+docker compose up -d postgres
+sleep 5
 docker compose up -d synapse
 sleep 3
-docker compose cp "\${MATRIX_DIR}/synapse-signing-key/signing.key" synapse:/data/signing.key 2>/dev/null || true
-docker compose down
+# Fix permissions - Synapse runs as UID 991
+docker compose stop synapse
+docker run --rm -v matrix_synapse-data:/data alpine chown -R 991:991 /data
 
-# -------------------------------------------------------------------
-# 13. Start all services
-# -------------------------------------------------------------------
 echo "=== Starting all services ==="
 docker compose up -d
 sleep 10
