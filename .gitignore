@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# CDK
+infrastructure/cdk.out/
+infrastructure/cdk.context.json
+infrastructure/dist/
+
+# TypeScript
+*.js
+*.d.ts
+*.js.map
+!jest.config.js
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+*.local
+
+# Docker volumes (if running locally)
+docker/postgres-data/
+docker/synapse-data/
+docker/certbot/

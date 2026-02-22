@@ -1,0 +1,43 @@
+# Matrix Synapse homeserver configuration
+# Secrets and domain are substituted by the CDK UserData script
+
+server_name: "MATRIX_SERVER_NAME"
+public_baseurl: "https://MATRIX_DOMAIN/"
+pid_file: /data/homeserver.pid
+
+listeners:
+  - port: 8008
+    tls: false
+    type: http
+    x_forwarded: true
+    resources:
+      - names: [client, federation]
+        compress: false
+
+database:
+  name: psycopg2
+  args:
+    user: synapse
+    password: "POSTGRES_PASSWORD"
+    database: synapse
+    host: postgres
+    port: 5432
+    cp_min: 5
+    cp_max: 10
+
+log_config: "/data/log.config"
+
+media_store_path: /data/media_store
+max_upload_size: 50M
+
+registration_shared_secret: "REGISTRATION_SHARED_SECRET"
+macaroon_secret_key: "MACAROON_SECRET_KEY"
+form_secret: "FORM_SECRET"
+
+signing_key_path: "/data/signing.key"
+trusted_key_servers:
+  - server_name: "matrix.org"
+
+enable_registration: false
+
+suppress_key_server_warning: true
